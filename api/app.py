@@ -85,7 +85,7 @@ def case_review(payload: CaseInput):
 def assess_case(payload: CaseInput):
     try:
         case = ClinicalCase(**{**payload.model_dump(), "current_medications": tuple(payload.current_medications)})
-        assessment = AssessmentPipeline(get_index()).assess(case, "monitoring")
+        assessment = AssessmentPipeline(get_index()).assess(case)
     except (OSError, ValueError, RuntimeError, EvidenceError) as exc:
         raise HTTPException(status_code=503, detail="Evidence configuration unavailable") from exc
     return asdict(assessment)

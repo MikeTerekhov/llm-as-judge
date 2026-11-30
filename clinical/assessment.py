@@ -31,6 +31,7 @@ class Assessment:
     evidence: tuple[EvidenceHit, ...]
     warnings: tuple[str, ...]
     disclaimer: str = "Synthetic research only. Not validated for diagnosis, prescribing, or clinical care."
+    queries: tuple[str, ...] = ()
 
 
 class ClaimGenerator(Protocol):
@@ -61,24 +62,42 @@ class AssessmentPipeline:
         self.index = index
         self.generator = generator or NoClaimsGenerator()
 
-    def assess(self, case: ClinicalCase, query: str, *, as_of: date | None = None) -> Assessment:
+    def assess(self, case: ClinicalCase, query: str | None = None, *,
+               as_of: date | None = None) -> Assessment:
+        """Retrieve evidence for the case and screen any generated claims.
+
+        Without `query`, one search per topic is built from the case's fields
+        (`query_builder.build_queries`). A `query` string runs that single search instead.
+        """
+        from .query_builder import build_queries, retrieve_for_case
+
         review = review_case(case)
         if not review.ready_for_evidence_review:
             return Assessment(case.case_id, AssessmentStatus.ABSTAIN, (), (), review.warnings)
-        evidence = tuple(self.index.search(query, as_of=as_of))
+        if query is None:
+            topics = build_queries(case)
+            queries = tuple(f"{t.topic}: {t.query}" for t in topics)
+            evidence = retrieve_for_case(self.index, topics, as_of=as_of)
+        else:
+            queries = (query,)
+            evidence = tuple(self.index.search(query, as_of=as_of))
+
+        def result(status, claims, hits, warnings):
+            return Assessment(case.case_id, status, claims, hits, warnings, queries=queries)
+
         if not evidence:
-            return Assessment(case.case_id, AssessmentStatus.ABSTAIN, (), (),
-                              ("No matching current evidence; abstain from assessment.",))
+            return result(AssessmentStatus.ABSTAIN, (), (),
+                          ("No matching current evidence; abstain from assessment.",))
         # The generator is optional and untrusted. No automated clinical endorsement.
         try:
             claims = tuple(self.generator.generate(case, evidence))
             errors = validate_claims(claims, evidence)
         except Exception:
-            return Assessment(case.case_id, AssessmentStatus.ABSTAIN, (), evidence,
-                              ("Claim generation failed; abstain.",))
+            return result(AssessmentStatus.ABSTAIN, (), evidence,
+                          ("Claim generation failed; abstain.",))
         if errors or not claims:
-            return Assessment(case.case_id, AssessmentStatus.ABSTAIN, (), evidence,
-                              errors or ("No substantiated claims supplied; abstain.",))
+            return result(AssessmentStatus.ABSTAIN, (), evidence,
+                          errors or ("No substantiated claims supplied; abstain.",))
         # Citation existence is not clinical correctness: this status only queues review.
-        return Assessment(case.case_id, AssessmentStatus.EVIDENCE_REVIEW, claims, evidence,
-                          ("Citations verified by identifier only; clinician must verify claims against sources.",))
+        return result(AssessmentStatus.EVIDENCE_REVIEW, claims, evidence,
+                      ("Citations verified by identifier only; clinician must verify claims against sources.",))

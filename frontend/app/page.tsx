@@ -3,7 +3,7 @@ import { useState } from "react";
 
 type Review = {case_id:string;ready_for_evidence_review:boolean;missing_fields:string[];warnings:string[];disclaimer:string};
 type EvidenceHit = {document_id:string;title:string;url:string;version:string;published_on:string;retrieved_at:string;sha256_digest:string;excerpt:string;score:number;passage_id:string;heading_path:string[]};
-type Assessment = {status:string;claims:unknown[];evidence:EvidenceHit[];warnings:string[];disclaimer:string};
+type Assessment = {status:string;claims:unknown[];evidence:EvidenceHit[];warnings:string[];disclaimer:string;queries:string[]};
 const initial = {case_id:"SYN-001",synthetic:true,hiv_rna_copies_ml:"42000",cd4_cells_mm3:"385",egfr_ml_min_173m2:"78",hbv_status:"unknown",resistance_history:"",current_medications:""};
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 export default function Home(){
@@ -45,6 +45,7 @@ export default function Home(){
       <h3>Missing information</h3>{review.missing_fields.length?<ul>{review.missing_fields.map(s=><li key={s}>{s.replaceAll("_"," ")}</li>)}</ul>:<p>None in the demo schema.</p>}
       <h3>Warnings</h3><ul>{[...review.warnings,...assessment.warnings].map((s,i)=><li key={i}>{s}</li>)}</ul>
       <h3>Reviewed evidence snapshots</h3>
+      {assessment.queries.length>0&&<p className="muted">Searched for: {assessment.queries.join(" · ")}</p>}
       {assessment.evidence.length===0?<p>No matching reviewed evidence. The system abstains from recommendations.</p>:
         <div>{assessment.evidence.map(hit=><article className="evidence" key={hit.passage_id||hit.document_id}>
           <h4>{hit.title}</h4>

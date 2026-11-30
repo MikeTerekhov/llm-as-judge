@@ -12,7 +12,7 @@ AI Regimen is a research-only application for exploring evidence grounding, lexi
 | Live demo extensions | Optional read-only connection to deterministic lexical evaluation, offline model-status comparison and operator-enabled human-review summary |
 | Research overview | Integrated dashboard at `/judge/overview` with lexical screening, model availability, human review and process quality gates |
 | Synthetic case review | Validated fictional HIV case inputs, completeness review and evidence-dependent assessment with conservative abstention |
-| Evidence management | Operator-reviewed source snapshots, structured guideline parsing, provenance metadata, heading-aware citable passages (`docs/AR-040.md`) and local passage search |
+| Evidence management | Operator-reviewed source snapshots, structured guideline parsing, provenance metadata, heading-aware citable passages (`docs/AR-040.md`), BM25 passage search and case-driven queries (`docs/AR-041.md`) |
 | Claim evaluation | Deterministic lexical grounding, synthetic benchmark, optional model-judge adapter and lexical/model comparison |
 | Semantic screening | Optional local sentence-level NLI check for entailment and contradiction, with an adversarial benchmark (`docs/AR-038.md`) |
 | Adversarial benchmark | Twelve hand-written fictional claim/evidence pairs testing negation, quantity, uncertainty, scope, time, entity and causality, plus 360 rule-generated examples with a held-out test split (`docs/AR-039.md`) |
