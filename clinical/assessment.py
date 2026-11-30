@@ -46,7 +46,7 @@ class NoClaimsGenerator:
 
 def validate_claims(claims: tuple[Claim, ...], evidence: tuple[EvidenceHit, ...]) -> tuple[str, ...]:
     """Validate provenance references, not medical correctness or entailment."""
-    known = {hit.document_id for hit in evidence}
+    known = {hit.citation_id for hit in evidence}
     errors = []
     for i, claim in enumerate(claims):
         if not claim.text.strip():

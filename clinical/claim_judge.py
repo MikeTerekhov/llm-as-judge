@@ -35,7 +35,7 @@ def judge_claim(claim: Claim, evidence: tuple[EvidenceHit, ...],
     """Never auto-approve a claim, even when all tokens occur in cited excerpts."""
     if not 0 < min_coverage <= 1:
         raise ValueError("min_coverage must be in (0, 1]")
-    refs = {hit.document_id: hit for hit in evidence}
+    refs = {hit.citation_id: hit for hit in evidence}
     cited = tuple(refs[key] for key in claim.evidence_ids if key in refs)
     reasons = []
     if not claim.text.strip():

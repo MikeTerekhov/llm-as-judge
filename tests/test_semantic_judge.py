@@ -49,7 +49,7 @@ class SemanticJudgeTests(unittest.TestCase):
         self.assertEqual(result.disposition, "human_review_required")
         self.assertTrue(result.needs_human_review)
         self.assertEqual(result.best_support.sentence, "The gate is closed.")
-        self.assertEqual(result.best_support.document_id, "SYN-1")
+        self.assertEqual(result.best_support.citation_id, "SYN-1")
 
     def test_negation_is_contradicted_despite_full_lexical_overlap(self):
         # Every claim word appears in the excerpt, so lexical screening passes it.

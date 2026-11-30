@@ -29,7 +29,7 @@ def build_report(reviews: tuple[Review, ...], thresholds: QualityThresholds | No
     fixtures = [
         {"id": e.example_id, "category": e.category, "claim": e.claim.text,
          "citation_ids": list(e.claim.evidence_ids),
-         "evidence": [{"id": hit.document_id, "excerpt": hit.excerpt} for hit in e.evidence],
+         "evidence": [{"id": hit.citation_id, "excerpt": hit.excerpt} for hit in e.evidence],
          "expected": e.expected.value}
         for e in examples
     ]

@@ -37,7 +37,7 @@ NLIScorer = Callable[[str, str], NLIScores]
 
 @dataclass(frozen=True)
 class SentenceScore:
-    document_id: str
+    citation_id: str
     sentence: str
     scores: NLIScores
 
@@ -82,7 +82,7 @@ def judge_claim_semantic(claim: Claim, evidence: tuple[EvidenceHit, ...],
         return result(None, "abstain", None, None, "Missing claim content or valid citations.")
     if scorer is None:
         return result(None, "abstain", None, None, "No NLI scorer configured.")
-    cited = tuple(hit for hit in evidence if hit.document_id in claim.evidence_ids)
+    cited = tuple(hit for hit in evidence if hit.citation_id in claim.evidence_ids)
     hypothesis = claim.text.strip()[:MAX_CLAIM_CHARS]
     scored: list[SentenceScore] = []
     try:
@@ -91,7 +91,7 @@ def judge_claim_semantic(claim: Claim, evidence: tuple[EvidenceHit, ...],
                 scores = scorer(sentence, hypothesis)
                 if not isinstance(scores, NLIScores):
                     raise TypeError("Scorer must return NLIScores")
-                scored.append(SentenceScore(hit.document_id, sentence, scores))
+                scored.append(SentenceScore(hit.citation_id, sentence, scores))
     except Exception:
         return result(None, "abstain", None, None, "NLI scoring failed or returned invalid output.")
     if not scored:

@@ -61,8 +61,15 @@ class AssessmentTests(unittest.TestCase):
                                                                as_of=date(2026, 11, 17))
         self.assertEqual(result.status, AssessmentStatus.ABSTAIN)
 
-    def test_cited_claim_requires_review(self):
+    def test_document_level_citation_abstains(self):
+        # Claims must cite a specific passage, not a whole guideline.
         generator = Generator((Claim("Synthetic claim for review", ("SYN-DOC",)),))
+        result = AssessmentPipeline(index(), generator).assess(case(), "monitoring",
+                                                               as_of=date(2026, 11, 17))
+        self.assertEqual(result.status, AssessmentStatus.ABSTAIN)
+
+    def test_cited_claim_requires_review(self):
+        generator = Generator((Claim("Synthetic claim for review", ("SYN-DOC#body-01",)),))
         result = AssessmentPipeline(index(), generator).assess(case(), "monitoring",
                                                                as_of=date(2026, 11, 17))
         self.assertEqual(result.status, AssessmentStatus.EVIDENCE_REVIEW)
