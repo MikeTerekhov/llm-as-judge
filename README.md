@@ -8,13 +8,15 @@ AI Regimen is a research-only application for exploring evidence grounding, lexi
 
 | Area | Implemented functionality |
 | --- | --- |
+| Evidence review prototype | `/review`: generated statements beside the exact guideline text they quote, with check results and reviewer decisions; fictional data only (`docs/AR-042.md`) |
 | Guided demo | Four-step, no-backend walkthrough with six fictional evidence challenges, explanation reveal, illustrative governance timeline and local JSON results export |
 | Live demo extensions | Optional read-only connection to deterministic lexical evaluation, offline model-status comparison and operator-enabled human-review summary |
 | Research overview | Integrated dashboard at `/judge/overview` with lexical screening, model availability, human review and process quality gates |
 | Synthetic case review | Validated fictional HIV case inputs, completeness review and evidence-dependent assessment with conservative abstention |
-| Evidence management | Operator-reviewed source snapshots, structured guideline parsing, provenance metadata and local evidence search |
+| Evidence management | Operator-reviewed source snapshots, structured guideline parsing, provenance metadata, heading-aware citable passages (`docs/AR-040.md`), BM25 passage search and case-driven queries (`docs/AR-041.md`) |
 | Claim evaluation | Deterministic lexical grounding, synthetic benchmark, optional model-judge adapter and lexical/model comparison |
-| Adversarial benchmark | Twelve fictional claim/evidence pairs testing negation, quantity, uncertainty, scope, time, entity and causality |
+| Semantic screening | Optional local sentence-level NLI check for entailment and contradiction, with an adversarial benchmark (`docs/AR-038.md`) |
+| Adversarial benchmark | Twelve hand-written fictional claim/evidence pairs testing negation, quantity, uncertainty, scope, time, entity and causality, plus 360 rule-generated examples with a held-out test split (`docs/AR-039.md`) |
 | Research annotation | Local synthetic reviewer labels, disagreement analysis, inter-rater reliability and conservative quality gates |
 | Reproducibility | Experiment history, evaluation reports, regression comparisons, CI-generated synthetic artifacts and history dashboards |
 | Release governance | Release-readiness checks, manifests, local release registry, research audit trail and audit integrity checks |

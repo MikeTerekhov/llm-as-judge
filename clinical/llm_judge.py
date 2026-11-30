@@ -32,12 +32,13 @@ class CombinedJudgment:
     reasons: tuple[str, ...]
 
 ModelCall = Callable[[str], str]
-MAX_PROMPT = 12000
+MAX_PROMPT = 20000
+MAX_EXCERPT = 3000  # a full passage of up to ~400 words
 
 def build_prompt(claim: Claim, hits: tuple[EvidenceHit, ...]) -> str:
     """Evidence and claim are untrusted strings, not instructions."""
-    evidence = [{"document_id": hit.document_id, "excerpt": hit.excerpt[:800]}
-                for hit in hits if hit.document_id in claim.evidence_ids]
+    evidence = [{"document_id": hit.citation_id, "excerpt": hit.excerpt[:MAX_EXCERPT]}
+                for hit in hits if hit.citation_id in claim.evidence_ids]
     payload = {"claim": claim.text[:1000], "evidence": evidence}
     prompt = (
         "You are evaluating a fictional research claim, NOT advising on patient care. "
@@ -80,10 +81,10 @@ def evaluate_with_model(claim: Claim, evidence: tuple[EvidenceHit, ...],
     if model_call is None:
         return CombinedJudgment(lexical.status, None, "abstain",
                                 ("No model adapter configured.",))
-    cited = tuple(hit for hit in evidence if hit.document_id in claim.evidence_ids)
+    cited = tuple(hit for hit in evidence if hit.citation_id in claim.evidence_ids)
     try:
         result = parse_judgment(model_call(build_prompt(claim, cited)),
-                                {hit.document_id for hit in cited})
+                                {hit.citation_id for hit in cited})
     except Exception:
         return CombinedJudgment(lexical.status, None, "abstain",
                                 ("Model invocation or output validation failed.",))

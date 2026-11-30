@@ -2,8 +2,8 @@
 import { useState } from "react";
 
 type Review = {case_id:string;ready_for_evidence_review:boolean;missing_fields:string[];warnings:string[];disclaimer:string};
-type EvidenceHit = {document_id:string;title:string;url:string;version:string;published_on:string;retrieved_at:string;sha256_digest:string;excerpt:string;score:number};
-type Assessment = {status:string;claims:unknown[];evidence:EvidenceHit[];warnings:string[];disclaimer:string};
+type EvidenceHit = {document_id:string;title:string;url:string;version:string;published_on:string;retrieved_at:string;sha256_digest:string;excerpt:string;score:number;passage_id:string;heading_path:string[]};
+type Assessment = {status:string;claims:unknown[];evidence:EvidenceHit[];warnings:string[];disclaimer:string;queries:string[]};
 const initial = {case_id:"SYN-001",synthetic:true,hiv_rna_copies_ml:"42000",cd4_cells_mm3:"385",egfr_ml_min_173m2:"78",hbv_status:"unknown",resistance_history:"",current_medications:""};
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 export default function Home(){
@@ -26,7 +26,7 @@ export default function Home(){
       setReview(await responses[0].json());setAssessment(await responses[1].json());
     }catch(e){setError(e instanceof Error?e.message:"Request failed");}finally{setBusy(false);}
   }
-  return <main><p className="muted">AI REGIMEN / RESEARCH WORKSPACE</p><h1>Clinical evidence review</h1><p><a href="/demo">▶ Launch interactive demo (no backend required) →</a></p><p><a href="/judge">View synthetic judge evaluation →</a></p><p><a href="/judge/overview">Research evaluation overview →</a></p>
+  return <main><p className="muted">AI REGIMEN / RESEARCH WORKSPACE</p><h1>Clinical evidence review</h1><p><a href="/demo">▶ Launch interactive demo (no backend required) →</a></p><p><a href="/review">Evidence review prototype: see each statement beside its source →</a></p><p><a href="/judge">View synthetic judge evaluation →</a></p><p><a href="/judge/overview">Research evaluation overview →</a></p>
     <p className="muted">Synthetic case demonstration. No diagnosis, prescribing, or clinical decisions.</p>
     <div className="notice">Research prototype only. Never enter real patient information, including identifiers or clinical records. A synthetic flag does not detect PHI.</div>
     <section className="panel"><h2>Synthetic case inputs</h2><div className="grid">
@@ -45,12 +45,14 @@ export default function Home(){
       <h3>Missing information</h3>{review.missing_fields.length?<ul>{review.missing_fields.map(s=><li key={s}>{s.replaceAll("_"," ")}</li>)}</ul>:<p>None in the demo schema.</p>}
       <h3>Warnings</h3><ul>{[...review.warnings,...assessment.warnings].map((s,i)=><li key={i}>{s}</li>)}</ul>
       <h3>Reviewed evidence snapshots</h3>
+      {assessment.queries.length>0&&<p className="muted">Searched for: {assessment.queries.join(" · ")}</p>}
       {assessment.evidence.length===0?<p>No matching reviewed evidence. The system abstains from recommendations.</p>:
-        <div>{assessment.evidence.map(hit=><article className="evidence" key={hit.document_id}>
+        <div>{assessment.evidence.map(hit=><article className="evidence" key={hit.passage_id||hit.document_id}>
           <h4>{hit.title}</h4>
+          {hit.heading_path.length>0&&<p className="muted">Section: {hit.heading_path.join(" › ")}</p>}
           <p className="muted">Version: {hit.version} · Published: {hit.published_on} · Retrieved: {hit.retrieved_at.slice(0,10)}</p>
-          <p>{hit.excerpt}</p>
-          <p className="muted">Document ID: {hit.document_id} · SHA-256: <code>{hit.sha256_digest}</code></p>
+          <p style={{whiteSpace:"pre-wrap"}}>{hit.excerpt}</p>
+          <p className="muted">Passage ID: {hit.passage_id||"—"} · Document ID: {hit.document_id} · Document SHA-256: <code>{hit.sha256_digest}</code></p>
           <a href={hit.url} target="_blank" rel="noopener noreferrer">Open source page</a>
         </article>)}</div>}
       <p className="muted">Review flags are operator attestations, not proof of source authenticity or medical correctness.</p>
