@@ -8,6 +8,7 @@ AI Regimen is a research-only application for exploring evidence grounding, lexi
 
 | Area | Implemented functionality |
 | --- | --- |
+| Evidence review prototype | `/review`: generated statements beside the exact guideline text they quote, with check results and reviewer decisions; fictional data only (`docs/AR-042.md`) |
 | Guided demo | Four-step, no-backend walkthrough with six fictional evidence challenges, explanation reveal, illustrative governance timeline and local JSON results export |
 | Live demo extensions | Optional read-only connection to deterministic lexical evaluation, offline model-status comparison and operator-enabled human-review summary |
 | Research overview | Integrated dashboard at `/judge/overview` with lexical screening, model availability, human review and process quality gates |

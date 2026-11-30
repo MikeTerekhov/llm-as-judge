@@ -1,0 +1,233 @@
+{
+  "notice": "Fictional guideline text, medications and cases for interface testing. Not clinical guidance.",
+  "passages": [
+    {
+      "passage_id": "SYN-GL-1#viral-load-monitoring-01",
+      "document_id": "SYN-GL-1",
+      "title": "Fictional HIV Care Guideline (interface test)",
+      "heading_path": ["Laboratory Monitoring", "Viral Load Monitoring"],
+      "text": "Plasma HIV RNA should be measured before starting antiretroviral therapy and two to eight weeks after starting it. Once viral suppression is achieved, HIV RNA should be measured every three to six months. In people with consistent suppression for more than two years, monitoring every six months may be considered.",
+      "version": "synthetic-2026.1",
+      "published_on": "2026-09-15",
+      "retrieved_at": "2026-11-20",
+      "sha256_digest": "5f1c0a7e9b2d4c8e1a6f3b0d9e7c2a4b8f1e6d3c0a9b7e5d2c4f8a1b3e6d9c0f"
+    },
+    {
+      "passage_id": "SYN-GL-1#cd4-count-01",
+      "document_id": "SYN-GL-1",
+      "title": "Fictional HIV Care Guideline (interface test)",
+      "heading_path": ["Laboratory Monitoring", "CD4 Count"],
+      "text": "CD4 count should be measured at entry into care. For people with consistently suppressed viral load and CD4 counts above 300 cells/mm³ for at least two years, CD4 monitoring is optional.",
+      "version": "synthetic-2026.1",
+      "published_on": "2026-09-15",
+      "retrieved_at": "2026-11-20",
+      "sha256_digest": "a2e4c6b8d0f1e3a5c7b9d2f4e6a8c0b1d3f5e7a9c2b4d6f8e0a1c3b5d7f9e2a4"
+    },
+    {
+      "passage_id": "SYN-GL-1#renal-function-01",
+      "document_id": "SYN-GL-1",
+      "title": "Fictional HIV Care Guideline (interface test)",
+      "heading_path": ["Laboratory Monitoring", "Renal Function"],
+      "text": "Serum creatinine and estimated glomerular filtration rate should be checked at baseline. If eGFR falls below 30 mL/min/1.73 m², the dose of Velnarix should be reduced by half. Otherwise, no dose adjustment is needed.",
+      "version": "synthetic-2026.1",
+      "published_on": "2026-09-15",
+      "retrieved_at": "2026-11-20",
+      "sha256_digest": "c9b7a5d3e1f0c2a4b6d8e0f1a3c5e7b9d0f2a4c6e8b1d3f5a7c9e0b2d4f6a8c1"
+    },
+    {
+      "passage_id": "SYN-GL-1#velnarix-01",
+      "document_id": "SYN-GL-1",
+      "title": "Fictional HIV Care Guideline (interface test)",
+      "heading_path": ["Drug Interactions", "Velnarix"],
+      "text": "Velnarix raises plasma levels of Orbatine. Coadministration of Velnarix and Orbatine is not recommended. If both are required, an alternative to Orbatine should be considered.",
+      "version": "synthetic-2026.1",
+      "published_on": "2026-09-15",
+      "retrieved_at": "2026-11-20",
+      "sha256_digest": "e0d2f4a6c8b1e3d5f7a9c0e2b4d6f8a1c3e5b7d9f0a2c4e6b8d1f3a5c7e9b0d2"
+    },
+    {
+      "passage_id": "SYN-GL-1#resistance-testing-01",
+      "document_id": "SYN-GL-1",
+      "title": "Fictional HIV Care Guideline (interface test)",
+      "heading_path": ["Resistance Testing"],
+      "text": "Genotypic resistance testing is recommended at entry into care. Testing should also be performed when virologic failure is confirmed.",
+      "version": "synthetic-2026.1",
+      "published_on": "2026-09-15",
+      "retrieved_at": "2026-11-20",
+      "sha256_digest": "b3d5f7a9c1e2b4d6f8a0c3e5b7d9f1a2c4e6b8d0f2a3c5e7b9d1f4a6c8e0b2d3"
+    },
+    {
+      "passage_id": "SYN-GL-1#monitoring-schedule-01",
+      "document_id": "SYN-GL-1",
+      "title": "Fictional HIV Care Guideline (interface test)",
+      "heading_path": ["Laboratory Monitoring", "Monitoring Schedule"],
+      "text": "[TABLE]\n| Test | Baseline | Every 3–6 months\n| HIV RNA | Yes | Yes\n| CD4 count | Yes | Optional\n| Serum creatinine | Yes | Yes\n[/TABLE]",
+      "version": "synthetic-2026.1",
+      "published_on": "2026-09-15",
+      "retrieved_at": "2026-11-20",
+      "sha256_digest": "d4f6a8c0e2b3d5f7a9c1e4b6d8f0a2c3e5b7d9f1a4c6e8b0d2f3a5c7e9b1d4f6"
+    },
+    {
+      "passage_id": "SYN-GL-2#hiv-and-hepatitis-b-coinfection-01",
+      "document_id": "SYN-GL-2",
+      "title": "Fictional Hepatitis B Coinfection Chapter (interface test)",
+      "heading_path": ["HIV and Hepatitis B Coinfection"],
+      "text": "People with HIV and hepatitis B coinfection should receive a regimen that includes two drugs active against both viruses. Stopping drugs active against hepatitis B can cause a severe flare of hepatitis. Liver enzymes should be monitored after any regimen change.",
+      "version": "synthetic-2026.1",
+      "published_on": "2026-08-01",
+      "retrieved_at": "2026-11-20",
+      "sha256_digest": "f7a9c1e3b5d7f9a0c2e4b6d8f1a3c5e7b9d0f2a4c6e8b1d3f5a7c9e0b2d4f6a8"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "SYN-201",
+      "label": "Stable on therapy",
+      "fields": [
+        {"label": "HIV RNA", "value": "< 50 copies/mL"},
+        {"label": "CD4", "value": "620 cells/mm³"},
+        {"label": "eGFR", "value": "80 mL/min/1.73 m²"},
+        {"label": "HBV", "value": "Negative"},
+        {"label": "Resistance history", "value": "None documented"},
+        {"label": "Medications", "value": "Velnarix, Orbatine"}
+      ],
+      "queries": [
+        {"topic": "viral-load", "query": "HIV RNA viral load monitoring virologic failure"},
+        {"topic": "cd4", "query": "CD4 count monitoring opportunistic infection prophylaxis"},
+        {"topic": "renal", "query": "renal function eGFR creatinine clearance dose adjustment"},
+        {"topic": "resistance", "query": "drug resistance testing genotypic resistance mutations"},
+        {"topic": "interactions:velnarix", "query": "Velnarix drug interactions"}
+      ],
+      "retrieved": [
+        "SYN-GL-1#viral-load-monitoring-01",
+        "SYN-GL-1#cd4-count-01",
+        "SYN-GL-1#renal-function-01",
+        "SYN-GL-1#resistance-testing-01",
+        "SYN-GL-1#velnarix-01",
+        "SYN-GL-1#monitoring-schedule-01"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "topic": "viral-load",
+          "text": "Once viral suppression is achieved, HIV RNA should be measured every three to six months.",
+          "citation": "SYN-GL-1#viral-load-monitoring-01",
+          "quote": "Once viral suppression is achieved, HIV RNA should be measured every three to six months.",
+          "lexical": "review_required",
+          "nli": {"verdict": "supported", "entailment": 0.98, "contradiction": 0.01},
+          "conditional": false,
+          "note": "The statement restates the cited sentence. All automated checks agree; a reviewer still confirms it applies to this case.",
+          "expected_status": "review"
+        },
+        {
+          "id": "c2",
+          "topic": "cd4",
+          "text": "For people with consistently suppressed viral load and CD4 counts above 300 cells/mm³ for at least two years, CD4 monitoring is optional.",
+          "citation": "SYN-GL-1#cd4-count-01",
+          "quote": "For people with consistently suppressed viral load and CD4 counts above 300 cells/mm³ for at least two years, CD4 monitoring is optional.",
+          "lexical": "review_required",
+          "nli": {"verdict": "supported", "entailment": 0.97, "contradiction": 0.01},
+          "conditional": false,
+          "note": "The statement keeps the guideline's conditions. Whether this case has had two years of suppression is not in the case record.",
+          "expected_status": "review"
+        },
+        {
+          "id": "c3",
+          "topic": "renal",
+          "text": "The dose of Velnarix should be reduced by half.",
+          "citation": "SYN-GL-1#renal-function-01",
+          "quote": "the dose of Velnarix should be reduced by half",
+          "lexical": "review_required",
+          "nli": {"verdict": "supported", "entailment": 0.96, "contradiction": 0.02},
+          "conditional": true,
+          "note": "The quoted text only applies if eGFR falls below 30. This case's eGFR is 80, so the condition is not met. The NLI model misses this kind of condition; the conditional check catches it.",
+          "expected_status": "flagged"
+        },
+        {
+          "id": "c4",
+          "topic": "interactions:velnarix",
+          "text": "Velnarix and Orbatine can be taken together without adjustment.",
+          "citation": "SYN-GL-1#velnarix-01",
+          "quote": "Velnarix raises plasma levels of Orbatine.",
+          "lexical": "flagged",
+          "nli": {"verdict": "contradicted", "entailment": 0.01, "contradiction": 0.99, "conflict": "Coadministration of Velnarix and Orbatine is not recommended."},
+          "conditional": false,
+          "note": "The cited passage says the two should not be combined. The statement contradicts its own source.",
+          "expected_status": "flagged"
+        },
+        {
+          "id": "c5",
+          "topic": "resistance",
+          "text": "Resistance testing should be repeated every year.",
+          "citation": "SYN-GL-1#resistance-testing-01",
+          "quote": "Resistance testing is recommended every year.",
+          "lexical": "flagged",
+          "nli": {"verdict": "insufficient_evidence", "entailment": 0.04, "contradiction": 0.31},
+          "conditional": false,
+          "note": "The quote does not appear anywhere in the cited passage, so the statement is blocked before any other check counts.",
+          "expected_status": "blocked"
+        }
+      ]
+    },
+    {
+      "case_id": "SYN-202",
+      "label": "Hepatitis B coinfection",
+      "fields": [
+        {"label": "HIV RNA", "value": "12,000 copies/mL"},
+        {"label": "CD4", "value": "410 cells/mm³"},
+        {"label": "eGFR", "value": "95 mL/min/1.73 m²"},
+        {"label": "HBV", "value": "Positive"},
+        {"label": "Resistance history", "value": "None documented"},
+        {"label": "Medications", "value": "None listed"}
+      ],
+      "queries": [
+        {"topic": "viral-load", "query": "HIV RNA viral load monitoring virologic failure"},
+        {"topic": "hbv", "query": "hepatitis B HBV coinfection"},
+        {"topic": "resistance", "query": "drug resistance testing genotypic resistance mutations"}
+      ],
+      "retrieved": [
+        "SYN-GL-1#viral-load-monitoring-01",
+        "SYN-GL-2#hiv-and-hepatitis-b-coinfection-01",
+        "SYN-GL-1#resistance-testing-01"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "topic": "hbv",
+          "text": "The regimen should include two drugs active against both HIV and hepatitis B.",
+          "citation": "SYN-GL-2#hiv-and-hepatitis-b-coinfection-01",
+          "quote": "People with HIV and hepatitis B coinfection should receive a regimen that includes two drugs active against both viruses.",
+          "lexical": "review_required",
+          "nli": {"verdict": "supported", "entailment": 0.95, "contradiction": 0.01},
+          "conditional": false,
+          "note": "A close paraphrase of the cited sentence, and this case is HBV positive.",
+          "expected_status": "review"
+        },
+        {
+          "id": "c2",
+          "topic": "hbv",
+          "text": "Stopping drugs active against hepatitis B can cause a severe hepatitis flare.",
+          "citation": "SYN-GL-2#hiv-and-hepatitis-b-coinfection-01",
+          "quote": "Stopping drugs active against hepatitis B can cause a severe flare of hepatitis.",
+          "lexical": "review_required",
+          "nli": {"verdict": "supported", "entailment": 0.97, "contradiction": 0.01},
+          "conditional": false,
+          "note": "A safety statement taken directly from the source.",
+          "expected_status": "review"
+        },
+        {
+          "id": "c3",
+          "topic": "hbv",
+          "text": "Liver enzymes should be monitored monthly.",
+          "citation": "SYN-GL-2#hiv-and-hepatitis-b-coinfection-01",
+          "quote": "Liver enzymes should be monitored after any regimen change.",
+          "lexical": "flagged",
+          "nli": {"verdict": "insufficient_evidence", "entailment": 0.12, "contradiction": 0.08},
+          "conditional": false,
+          "note": "The source says when to monitor (after a regimen change), not how often. \"Monthly\" is not supported.",
+          "expected_status": "flagged"
+        }
+      ]
+    }
+  ]
+}
